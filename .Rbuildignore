@@ -1,3 +1,10 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
 ^LICENSE\.md$
+^python$
+^\.github$
+^\.pre-commit-config\.yaml$
+^\.readthedocs\.yaml$
+^\.codecov\.yaml$
+^biome\.jsonc$
+^\.panache\.toml$
