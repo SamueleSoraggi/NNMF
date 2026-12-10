@@ -8,7 +8,9 @@ and this project adheres to [Semantic Versioning][].
 [keep a changelog]: https://keepachangelog.com/
 [semantic versioning]: https://semver.org/
 
-## [Unreleased]
+## [1.0]
+
+First release, matching version 1.0 of the R package.
 
 ### Added
 

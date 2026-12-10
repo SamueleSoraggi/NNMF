@@ -4,7 +4,7 @@ requires = [ "cmeel-eigen>=3.4", "nanobind>=2.4", "scikit-build-core>=0.10" ]
 
 [project]
 name = "nnmf"
-version = "0.0.1"
+version = "1.0"
 description = """\
   Neighbourhood non-negative matrix factorization (NNMF) for spatial transcriptomics in the scverse ecosystem\
   """
