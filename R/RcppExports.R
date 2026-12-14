@@ -2,18 +2,18 @@
 # Generator token: 10BE3573-1514-4C36-9D1C-5A225CD40393
 
 nmfgen <- function(data, noSignatures, maxiter = 10000L, tolerance = 1e-8, initial = 10L, smallIter = 100L, error_freq = 10L) {
-    .Call(`_NNMF_nmfgen`, data, noSignatures, maxiter, tolerance, initial, smallIter, error_freq)
+    .Call(`_spatialNNMF_nmfgen`, data, noSignatures, maxiter, tolerance, initial, smallIter, error_freq)
 }
 
 nmfspatialbatch <- function(data, noSignatures, weight, batch, maxiter = 10000L, tolerance = 1e-8, initial = 10L, smallIter = 100L, error_freq = 10L) {
-    .Call(`_NNMF_nmfspatialbatch`, data, noSignatures, weight, batch, maxiter, tolerance, initial, smallIter, error_freq)
+    .Call(`_spatialNNMF_nmfspatialbatch`, data, noSignatures, weight, batch, maxiter, tolerance, initial, smallIter, error_freq)
 }
 
 nmfspatialbatch2 <- function(data, noSignatures, weight, batch, maxiter = 10000L, tolerance = 1e-8, error_freq = 10L) {
-    .Call(`_NNMF_nmfspatialbatch2`, data, noSignatures, weight, batch, maxiter, tolerance, error_freq)
+    .Call(`_spatialNNMF_nmfspatialbatch2`, data, noSignatures, weight, batch, maxiter, tolerance, error_freq)
 }
 
 nmfspatial <- function(data, noSignatures, weight, maxiter = 10000L, tolerance = 1e-8, initial = 5L, smallIter = 100L, error_freq = 10L) {
-    .Call(`_NNMF_nmfspatial`, data, noSignatures, weight, maxiter, tolerance, initial, smallIter, error_freq)
+    .Call(`_spatialNNMF_nmfspatial`, data, noSignatures, weight, maxiter, tolerance, initial, smallIter, error_freq)
 }
 

@@ -1,4 +1,4 @@
-# NNMF
+# spatialNNMF
 Neighborhood Non-Negative Matrix Factorization
 
 ## Guide to use the package 
@@ -11,10 +11,12 @@ So far the package contain three different functions.
 devtools::install_github("ragnhildlaursen/NNMF")
 ```
 
+The R package was called `NNMF` up to version 1.0 and is now `spatialNNMF`; the repository keeps its name.
+
 ## Small user guide for simulated data
 Below we load the package and simulate a dataset of size 1000x100. 
 ```
-library(NNMF)
+library(spatialNNMF)
 # simulate data
 data = matrix(rpois(1000*100,10), nrow = 1000) # load your count data here (observations x features)
 location = matrix(runif(1000*2), nrow = 1000) # location of your observation (observations x 2)

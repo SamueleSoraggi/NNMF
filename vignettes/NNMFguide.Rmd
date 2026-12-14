@@ -14,7 +14,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-# NNMF
+# spatialNNMF
 Neighborhood Non-Negative Matrix Factorization
 
 ## Guide to use the package 
@@ -38,7 +38,7 @@ location = matrix(runif(1000*2), nrow = 1000) # location of your observation (ob
 ```
 First of all it is possible to run regular NMF, where the locations are not considered:
 ```{r}
-library(NNMF)
+library(spatialNNMF)
 res = nnmf(data = data, noSignatures = 2)
 
 res$weights[1:2,1:2]

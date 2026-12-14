@@ -1,4 +1,4 @@
-Package: NNMF
+Package: spatialNNMF
 Type: Package
 Title: Neighborhood Non-negative matrix factorization
 Version: 1.0

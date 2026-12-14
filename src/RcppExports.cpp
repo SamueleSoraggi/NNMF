@@ -13,7 +13,7 @@ Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 
 // nmfgen
 List nmfgen(const arma::mat& data, int noSignatures, int maxiter, double tolerance, int initial, int smallIter, int error_freq);
-RcppExport SEXP _NNMF_nmfgen(SEXP dataSEXP, SEXP noSignaturesSEXP, SEXP maxiterSEXP, SEXP toleranceSEXP, SEXP initialSEXP, SEXP smallIterSEXP, SEXP error_freqSEXP) {
+RcppExport SEXP _spatialNNMF_nmfgen(SEXP dataSEXP, SEXP noSignaturesSEXP, SEXP maxiterSEXP, SEXP toleranceSEXP, SEXP initialSEXP, SEXP smallIterSEXP, SEXP error_freqSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -30,7 +30,7 @@ END_RCPP
 }
 // nmfspatialbatch
 List nmfspatialbatch(const arma::mat& data, int noSignatures, List weight, List batch, int maxiter, double tolerance, int initial, int smallIter, int error_freq);
-RcppExport SEXP _NNMF_nmfspatialbatch(SEXP dataSEXP, SEXP noSignaturesSEXP, SEXP weightSEXP, SEXP batchSEXP, SEXP maxiterSEXP, SEXP toleranceSEXP, SEXP initialSEXP, SEXP smallIterSEXP, SEXP error_freqSEXP) {
+RcppExport SEXP _spatialNNMF_nmfspatialbatch(SEXP dataSEXP, SEXP noSignaturesSEXP, SEXP weightSEXP, SEXP batchSEXP, SEXP maxiterSEXP, SEXP toleranceSEXP, SEXP initialSEXP, SEXP smallIterSEXP, SEXP error_freqSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -49,7 +49,7 @@ END_RCPP
 }
 // nmfspatialbatch2
 List nmfspatialbatch2(const arma::mat& data, int noSignatures, List weight, List batch, int maxiter, double tolerance, int error_freq);
-RcppExport SEXP _NNMF_nmfspatialbatch2(SEXP dataSEXP, SEXP noSignaturesSEXP, SEXP weightSEXP, SEXP batchSEXP, SEXP maxiterSEXP, SEXP toleranceSEXP, SEXP error_freqSEXP) {
+RcppExport SEXP _spatialNNMF_nmfspatialbatch2(SEXP dataSEXP, SEXP noSignaturesSEXP, SEXP weightSEXP, SEXP batchSEXP, SEXP maxiterSEXP, SEXP toleranceSEXP, SEXP error_freqSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -66,7 +66,7 @@ END_RCPP
 }
 // nmfspatial
 List nmfspatial(const arma::mat& data, int noSignatures, arma::sp_mat weight, int maxiter, double tolerance, int initial, int smallIter, int error_freq);
-RcppExport SEXP _NNMF_nmfspatial(SEXP dataSEXP, SEXP noSignaturesSEXP, SEXP weightSEXP, SEXP maxiterSEXP, SEXP toleranceSEXP, SEXP initialSEXP, SEXP smallIterSEXP, SEXP error_freqSEXP) {
+RcppExport SEXP _spatialNNMF_nmfspatial(SEXP dataSEXP, SEXP noSignaturesSEXP, SEXP weightSEXP, SEXP maxiterSEXP, SEXP toleranceSEXP, SEXP initialSEXP, SEXP smallIterSEXP, SEXP error_freqSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -84,14 +84,14 @@ END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
-    {"_NNMF_nmfgen", (DL_FUNC) &_NNMF_nmfgen, 7},
-    {"_NNMF_nmfspatialbatch", (DL_FUNC) &_NNMF_nmfspatialbatch, 9},
-    {"_NNMF_nmfspatialbatch2", (DL_FUNC) &_NNMF_nmfspatialbatch2, 7},
-    {"_NNMF_nmfspatial", (DL_FUNC) &_NNMF_nmfspatial, 8},
+    {"_spatialNNMF_nmfgen", (DL_FUNC) &_spatialNNMF_nmfgen, 7},
+    {"_spatialNNMF_nmfspatialbatch", (DL_FUNC) &_spatialNNMF_nmfspatialbatch, 9},
+    {"_spatialNNMF_nmfspatialbatch2", (DL_FUNC) &_spatialNNMF_nmfspatialbatch2, 7},
+    {"_spatialNNMF_nmfspatial", (DL_FUNC) &_spatialNNMF_nmfspatial, 8},
     {NULL, NULL, 0}
 };
 
-RcppExport void R_init_NNMF(DllInfo *dll) {
+RcppExport void R_init_spatialNNMF(DllInfo *dll) {
     R_registerRoutines(dll, NULL, CallEntries, NULL, NULL);
     R_useDynamicSymbols(dll, FALSE);
 }

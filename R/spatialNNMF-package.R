@@ -1,4 +1,4 @@
-#' NNMF: Neighborhood Non-negative Matrix Factorization
+#' spatialNNMF: Neighborhood Non-negative Matrix Factorization
 #'
 #' A tool to analyze spatial single cell to recover soft clusters together with corresponding gene programs. 
 #' The package provides a fast function 'nnmf' to calculate the factors of non-negative matrix factorization (NMF) for spatial data. 
@@ -8,9 +8,9 @@
 #' @details
 #' For a guide and overview of the package, please see the
 #' vignette:
-#' \code{vignette("NNMFguide", package="NNMF")}
+#' \code{vignette("NNMFguide", package="spatialNNMF")}
 #'
-#' @name NNMF
+#' @name spatialNNMF
 #'
 #' @import Rcpp
 #' @import RcppArmadillo

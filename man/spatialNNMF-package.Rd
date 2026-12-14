@@ -1,22 +1,22 @@
-\name{NNMF}
-\alias{NNMF-package}
-\alias{NNMF}
+\name{spatialNNMF}
+\alias{spatialNNMF-package}
+\alias{spatialNNMF}
 \docType{package}
 \title{
-\packageTitle{NNMF}
+\packageTitle{spatialNNMF}
 }
 \description{
-\packageDescription{NNMF}
+\packageDescription{spatialNNMF}
 }
 \details{
 The DESCRIPTION file:
-\packageDESCRIPTION{NNMF}
-\packageIndices{NNMF}
+\packageDESCRIPTION{spatialNNMF}
+\packageIndices{spatialNNMF}
 }
 \author{
-\packageAuthor{NNMF}
+\packageAuthor{spatialNNMF}
 
-Maintainer: \packageMaintainer{NNMF}
+Maintainer: \packageMaintainer{spatialNNMF}
 }
 \references{
 
@@ -27,7 +27,7 @@ https://github.com/ragnhildlaursen/NNMF for more decription
 ~~ \code{\link[<pkg>:<pkg>-package]{<pkg>}} ~~
 }
 \examples{
-library(NNMF)
+library(spatialNNMF)
 # simulate data
 data = matrix(rpois(1000*100,10), nrow = 1000) # load your count data here (observations x features)
 location = matrix(runif(1000*2), nrow = 1000) # location of your observation (observations x 2)

@@ -1,4 +1,4 @@
-useDynLib(NNMF, .registration=TRUE)
+useDynLib(spatialNNMF, .registration=TRUE)
 importFrom(Rcpp, evalCpp)
 import(Matrix)
 export(groupondist)
