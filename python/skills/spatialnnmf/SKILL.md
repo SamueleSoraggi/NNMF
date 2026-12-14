@@ -1,11 +1,11 @@
 ---
-name: nnmf-spatial
-description: Run neighbourhood NMF (the `nnmf` Python package, port of the R package NNMF) on spatial transcriptomics AnnData/SpatialData to find soft spatial domains and their gene programs. Use for spatial NMF, spatial domains/niches, gene programs, or porting R NNMF code to Python.
+name: spatialnnmf
+description: Run neighbourhood NMF (the `spatialNNMF` Python package, `import spatialnnmf`; R package spatialNNMF, formerly NNMF) on spatial transcriptomics AnnData/SpatialData to find soft spatial domains and their gene programs. Use for spatial NMF, spatial domains/niches, gene programs, or porting R NNMF code to Python.
 ---
 
-# Neighbourhood NMF on spatial transcriptomics (`nnmf`)
+# Neighbourhood NMF on spatial transcriptomics (`spatialNNMF`)
 
-`nnmf` factorizes a count matrix `X ≈ W H` with KL/Poisson NMF. Each multiplicative update also
+`spatialNNMF` factorizes a count matrix `X ≈ W H` with KL/Poisson NMF. Each multiplicative update also
 smooths a cell’s factor proportions over its spatial neighbours (Gaussian kernel), so the
 factors become **soft spatial domains** (`W`, per cell) with **gene programs** (`H`, per gene).
 `spatial_key=None` gives ordinary KL-NMF. Paper: Laursen et al., Genome Biology (2026),
@@ -27,14 +27,14 @@ doi:10.1186/s13059-025-03846-6.
 ## Core workflow
 
 ```python
-import nnmf
+import spatialnnmf
 import scanpy as sc
 
 # optional, recommended: data-driven lengthscale (coordinate units)
-tab = nnmf.tl.estimate_lengthscale(adata, layer="counts", batch_key="sample", max_avg_nn=30)
+tab = spatialnnmf.tl.estimate_lengthscale(adata, layer="counts", batch_key="sample", max_avg_nn=30)
 ls = tab["test_error"].idxmin()
 
-nnmf.tl.nnmf(
+spatialnnmf.tl.nnmf(
     adata,
     n_factors=10,
     layer="counts",
@@ -48,8 +48,8 @@ W = adata.obsm["X_nnmf"]  # n_obs x n_factors weights
 H = adata.varm["nnmf_signatures"]  # n_vars x n_factors, columns sum to 1
 info = adata.uns["nnmf"]  # error, error_trace, n_iter, lengthscale, avg_nn, params
 
-nnmf.tl.top_features(adata, n_top=15)  # DataFrame: column per factor, genes by specificity
-nnmf.pl.spatial_factors(adata, proportions=True)  # matplotlib Figure
+spatialnnmf.tl.top_features(adata, n_top=15)  # DataFrame: column per factor, genes by specificity
+spatialnnmf.pl.spatial_factors(adata, proportions=True)  # matplotlib Figure
 ```
 
 ## Choosing parameters
@@ -72,15 +72,15 @@ nnmf.pl.spatial_factors(adata, proportions=True)  # matplotlib Figure
 
 ## Translating R NNMF code
 
-  | R                                                                  | Python                                                           |
-  | ------------------------------------------------------------------ | ---------------------------------------------------------------- |
-  | `nnmf(data, noSignatures=k, location=loc, batch=b, lengthscale=l)` | `nnmf.tl.nnmf(adata, n_factors=k, batch_key="b", lengthscale=l)` |
-  | `location = NULL`                                                  | `spatial_key=None`                                               |
-  | `maxiter / tolerance / initial / smallIter / error_freq`           | `max_iter / tol / n_init / init_iter / error_freq`               |
-  | `res$weights`, `res$signatures`                                    | `adata.obsm["X_nnmf"]`, `adata.varm["nnmf_signatures"].T`        |
-  | `groupondist(location, size=s)`                                    | `nnmf.pp.group_on_dist(adata, size=s)` → `obs["nnmf_batch"]`     |
-  | `topfeatures(res$signatures, genes, ntop)`                         | `nnmf.tl.top_features(adata, n_top=ntop)`                        |
-  | `estimate_lengthscale(data, location, max_avg_nn)`                 | `nnmf.tl.estimate_lengthscale(adata, max_avg_nn=...)`            |
+  | R                                                                  | Python                                                                  |
+  | ------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+  | `nnmf(data, noSignatures=k, location=loc, batch=b, lengthscale=l)` | `spatialnnmf.tl.nnmf(adata, n_factors=k, batch_key="b", lengthscale=l)` |
+  | `location = NULL`                                                  | `spatial_key=None`                                                      |
+  | `maxiter / tolerance / initial / smallIter / error_freq`           | `max_iter / tol / n_init / init_iter / error_freq`                      |
+  | `res$weights`, `res$signatures`                                    | `adata.obsm["X_nnmf"]`, `adata.varm["nnmf_signatures"].T`               |
+  | `groupondist(location, size=s)`                                    | `spatialnnmf.pp.group_on_dist(adata, size=s)` → `obs["nnmf_batch"]`     |
+  | `topfeatures(res$signatures, genes, ntop)`                         | `spatialnnmf.tl.top_features(adata, n_top=ntop)`                        |
+  | `estimate_lengthscale(data, location, max_avg_nn)`                 | `spatialnnmf.tl.estimate_lengthscale(adata, max_avg_nn=...)`            |
 
 R data is observations × features, the same orientation as AnnData. Batching for memory
 (`groupondist` for more than 20k cells) is **not needed** in Python because the kernel is sparse.
@@ -89,7 +89,7 @@ Only use `group_on_dist` to reproduce R analyses.
 ## Performance and resources
 
 - The C++ core works on the sparse matrix: cost per iteration scales with non-zeros × `n_factors`. Typical imaging data (~10% non-zero) runs several times faster than dense BLAS NMF.
-- Threads: OpenMP on Linux/Windows; control with `OMP_NUM_THREADS` (set it before importing on HPC/SLURM, matching `--cpus-per-task`). `nnmf._core.n_threads()` reports the thread count.
+- Threads: OpenMP on Linux/Windows; control with `OMP_NUM_THREADS` (set it before importing on HPC/SLURM, matching `--cpus-per-task`). `spatialnnmf._core.n_threads()` reports the thread count.
 - Memory: about 12 bytes per non-zero for a CSR copy of the counts, plus `n_obs × n_factors` doubles. `estimate_lengthscale` makes a **dense** `n_obs × n_vars` copy, so on large data run it on a subset: one slice, or `adata[rng.choice(n, 50_000, replace=False)]` after the gene subset. A random subsample thins neighbours, so prefer a contiguous region or a whole slice.
 
 ## Common errors

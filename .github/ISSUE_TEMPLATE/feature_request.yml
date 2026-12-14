@@ -1,5 +1,5 @@
 name: Feature request
-description: Propose a new feature for nnmf
+description: Propose a new feature for spatialNNMF
 labels: enhancement
 body:
   - type: textarea

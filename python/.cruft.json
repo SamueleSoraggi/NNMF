@@ -4,13 +4,13 @@
   "checkout": null,
   "context": {
     "cookiecutter": {
-      "project_name": "nnmf",
-      "package_name": "nnmf",
+      "project_name": "spatialNNMF",
+      "package_name": "spatialnnmf",
       "project_description": "Neighbourhood non-negative matrix factorization (NNMF) for spatial transcriptomics in the scverse ecosystem",
       "author_full_name": "Ragnhild Laursen",
       "author_email": "ragnhild@clin.au.dk",
       "github_user": "ragnhildlaursen",
-      "github_repo": "nnmf-py",
+      "github_repo": "NNMF",
       "license": "MIT License",
       "ide_integration": false,
       "issue_categorization": "labels",

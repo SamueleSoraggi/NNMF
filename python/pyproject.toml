@@ -3,7 +3,7 @@ build-backend = "scikit_build_core.build"
 requires = [ "cmeel-eigen>=3.4", "nanobind>=2.4", "scikit-build-core>=0.10" ]
 
 [project]
-name = "nnmf"
+name = "spatialnnmf"
 version = "1.0"
 description = """\
   Neighbourhood non-negative matrix factorization (NNMF) for spatial transcriptomics in the scverse ecosystem\
@@ -36,7 +36,7 @@ dependencies = [
   "session-info2",
 ]
 # https://docs.pypi.org/project_metadata/#project-urls
-urls.Documentation = "https://nnmf.readthedocs.io/"
+urls.Documentation = "https://spatialnnmf.readthedocs.io/"
 urls.Homepage = "https://github.com/ragnhildlaursen/NNMF"
 urls.Source = "https://github.com/ragnhildlaursen/NNMF"
 
@@ -95,6 +95,7 @@ envs.hatch-test.dependency-groups = [ "dev", "test" ]
 minimum-version = "build-system.requires"
 build-dir = "build/{wheel_tag}"
 sdist.exclude = [ "/docs", "/tests", "/skills" ]
+wheel.packages = [ "src/spatialnnmf" ]  # explicit: auto-discovery depends on the exact project name
 wheel.py-api = "cp312"  # one stable-ABI wheel per platform
 
 [tool.cibuildwheel]
@@ -152,7 +153,7 @@ strict = true
 testpaths = [ "tests" ]
 
 [tool.coverage]
-run.source = [ "nnmf" ]
+run.source = [ "spatialnnmf" ]
 run.omit = [
   "**/test_*.py",
 ]

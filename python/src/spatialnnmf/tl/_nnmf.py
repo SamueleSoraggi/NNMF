@@ -7,8 +7,8 @@ import numpy as np
 from anndata import AnnData
 from scipy import sparse
 
-from nnmf import _core
-from nnmf._utils import (
+from spatialnnmf import _core
+from spatialnnmf._utils import (
     as_int32_csr,
     default_lengthscale,
     gaussian_kernel,
@@ -61,10 +61,10 @@ def nnmf(
         Layer to use instead of :attr:`~anndata.AnnData.X`.
     batch_key
         Column in :attr:`~anndata.AnnData.obs` with slice / batch labels. Observations only
-        borrow information from neighbours in the same batch (see :func:`nnmf.pp.group_on_dist`).
+        borrow information from neighbours in the same batch (see :func:`spatialnnmf.pp.group_on_dist`).
     lengthscale
         Lengthscale of the Gaussian kernel, in the units of the coordinates. Defaults to the mean
-        distance to the 14th nearest neighbour. See :func:`nnmf.tl.estimate_lengthscale`.
+        distance to the 14th nearest neighbour. See :func:`spatialnnmf.tl.estimate_lengthscale`.
     kernel_cutoff
         Kernel values below this (in (0, 1)) are set to zero, which bounds the neighbourhood size.
     normalize
@@ -104,9 +104,9 @@ def nnmf(
 
     Examples
     --------
-    >>> import nnmf
-    >>> nnmf.tl.nnmf(adata, n_factors=8)  # doctest: +SKIP
-    >>> nnmf.pl.spatial_factors(adata)  # doctest: +SKIP
+    >>> import spatialnnmf
+    >>> spatialnnmf.tl.nnmf(adata, n_factors=8)  # doctest: +SKIP
+    >>> spatialnnmf.pl.spatial_factors(adata)  # doctest: +SKIP
     """
     if n_factors < 1:
         raise ValueError("n_factors must be >= 1.")
@@ -189,9 +189,9 @@ def top_features(adata: AnnData, key: str = "nnmf", n_top: int = 10):
     Parameters
     ----------
     adata
-        AnnData after :func:`nnmf.tl.nnmf`.
+        AnnData after :func:`spatialnnmf.tl.nnmf`.
     key
-        The ``key_added`` used in :func:`nnmf.tl.nnmf`.
+        The ``key_added`` used in :func:`spatialnnmf.tl.nnmf`.
     n_top
         Number of genes per signature.
 
@@ -257,8 +257,8 @@ def estimate_lengthscale(
 
     Examples
     --------
-    >>> res = nnmf.tl.estimate_lengthscale(adata)  # doctest: +SKIP
-    >>> nnmf.tl.nnmf(adata, 8, lengthscale=res["test_error"].idxmin())  # doctest: +SKIP
+    >>> res = spatialnnmf.tl.estimate_lengthscale(adata)  # doctest: +SKIP
+    >>> spatialnnmf.tl.nnmf(adata, 8, lengthscale=res["test_error"].idxmin())  # doctest: +SKIP
     """
     import pandas as pd
     from scipy.spatial import cKDTree

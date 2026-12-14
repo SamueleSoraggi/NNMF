@@ -28,4 +28,4 @@ if(OpenMP_CXX_FOUND AND NOT MSVC)
   target_link_libraries(_core PRIVATE OpenMP::OpenMP_CXX)
 endif()
 
-install(TARGETS _core LIBRARY DESTINATION nnmf)
+install(TARGETS _core LIBRARY DESTINATION spatialnnmf)

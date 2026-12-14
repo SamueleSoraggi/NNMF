@@ -4,8 +4,8 @@ import numpy as np
 import pytest
 from scipy import sparse
 
-from nnmf import _core
-from nnmf._utils import as_int32_csr
+from spatialnnmf import _core
+from spatialnnmf._utils import as_int32_csr
 
 FLOOR, OFF = 1e-10, 1e-6
 

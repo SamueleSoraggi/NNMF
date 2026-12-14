@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 from anndata import AnnData
 
-from nnmf._utils import get_coords
+from spatialnnmf._utils import get_coords
 
 
 def group_on_dist(
@@ -21,7 +21,7 @@ def group_on_dist(
 
     Repeatedly picks a random remaining observation and groups it with its ``size - 1`` nearest
     remaining neighbours; the leftover observations form batch ``"b0"`` (``groupondist()`` in R).
-    Use the result as ``batch_key`` in :func:`nnmf.tl.nnmf` to restrict smoothing to each batch.
+    Use the result as ``batch_key`` in :func:`spatialnnmf.tl.nnmf` to restrict smoothing to each batch.
     The Python kernel is sparse, so batching is no longer needed for memory; it remains
     useful to reproduce R results or to limit smoothing to local tiles.
 

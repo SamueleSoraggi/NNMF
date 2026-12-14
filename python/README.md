@@ -1,10 +1,10 @@
-# nnmf
+# spatialNNMF
 
 [![Tests][badge-tests]][tests]
 [![Documentation][badge-docs]][documentation]
 
 [badge-tests]: https://img.shields.io/github/actions/workflow/status/ragnhildlaursen/NNMF/test.yaml?branch=master
-[badge-docs]: https://app.readthedocs.org/projects/nnmf/badge/
+[badge-docs]: https://app.readthedocs.org/projects/spatialnnmf/badge/
 
 Neighbourhood non-negative matrix factorization (NNMF) for spatial transcriptomics, for the
 [scverse][] ecosystem. A Python/[AnnData][] port of the R package [NNMF][r-nnmf].
@@ -14,11 +14,11 @@ updates of Poisson/KL NMF and adds Gaussian smoothing over spatial neighbours to
 so nearby cells or spots get similar factor weights. Every cell keeps its own expression profile,
 and the method scales to millions of observations.
 
-- `nnmf.tl.nnmf`: fit (neighbourhood) NMF. Results go to `obsm["X_nnmf"]`, `varm["nnmf_signatures"]` and `uns["nnmf"]`.
-- `nnmf.tl.estimate_lengthscale`: choose the kernel lengthscale.
-- `nnmf.tl.top_features`: list the most characteristic genes per factor.
-- `nnmf.pp.group_on_dist`: split observations into spatially compact batches.
-- `nnmf.pl.spatial_factors`: plot factor weights in space.
+- `spatialnnmf.tl.nnmf`: fit (neighbourhood) NMF. Results go to `obsm["X_nnmf"]`, `varm["nnmf_signatures"]` and `uns["nnmf"]`.
+- `spatialnnmf.tl.estimate_lengthscale`: choose the kernel lengthscale.
+- `spatialnnmf.tl.top_features`: list the most characteristic genes per factor.
+- `spatialnnmf.pp.group_on_dist`: split observations into spatially compact batches.
+- `spatialnnmf.pl.spatial_factors`: plot factor weights in space.
 
 The numerical core is C++ (Eigen + OpenMP). It runs directly on the sparse count matrix in one
 fused pass over the non-zeros per update, and never forms the dense `n_obs × n_vars` reconstruction.
@@ -26,12 +26,12 @@ fused pass over the non-zeros per update, and never forms the dense `n_obs × n_
 ## Getting started
 
 ```python
-import nnmf
+import spatialnnmf
 
 # adata: raw counts in .X, coordinates in .obsm["spatial"]
-nnmf.tl.nnmf(adata, n_factors=10)  # batch_key="sample" for several slices
-nnmf.tl.top_features(adata)
-nnmf.pl.spatial_factors(adata, proportions=True)
+spatialnnmf.tl.nnmf(adata, n_factors=10)  # batch_key="sample" for several slices
+spatialnnmf.tl.top_features(adata)
+spatialnnmf.pl.spatial_factors(adata, proportions=True)
 ```
 
 Please refer to the [documentation][], in particular the [API documentation][]. The
@@ -62,8 +62,8 @@ things differ:
 
 ## Agent skill
 
-[`skills/nnmf-spatial/SKILL.md`](skills/nnmf-spatial/SKILL.md) is an agent skill (Claude Code /
-Agent Skills format) that teaches an assistant how to run nnmf on spatial AnnData / SpatialData
+[`skills/spatialnnmf/SKILL.md`](skills/spatialnnmf/SKILL.md) is an agent skill (Claude Code /
+Agent Skills format) that teaches an assistant how to run spatialNNMF on spatial AnnData / SpatialData
 objects and how to interpret the results.
 
 ## Release notes
@@ -87,8 +87,8 @@ If you found a bug, please use the [issue tracker][].
 [scverse discourse]: https://discourse.scverse.org/
 [issue tracker]: https://github.com/ragnhildlaursen/NNMF/issues
 [tests]: https://github.com/ragnhildlaursen/NNMF/actions/workflows/test.yaml
-[documentation]: https://nnmf.readthedocs.io
-[installation]: https://nnmf.readthedocs.io/page/installation.html
-[quickstart]: https://nnmf.readthedocs.io/page/quickstart.html
-[changelog]: https://nnmf.readthedocs.io/page/changelog.html
-[api documentation]: https://nnmf.readthedocs.io/page/api.html
+[documentation]: https://spatialnnmf.readthedocs.io
+[installation]: https://spatialnnmf.readthedocs.io/page/installation.html
+[quickstart]: https://spatialnnmf.readthedocs.io/page/quickstart.html
+[changelog]: https://spatialnnmf.readthedocs.io/page/changelog.html
+[api documentation]: https://spatialnnmf.readthedocs.io/page/api.html

@@ -23,9 +23,9 @@ def spatial_factors(
     Parameters
     ----------
     adata
-        AnnData after :func:`nnmf.tl.nnmf`.
+        AnnData after :func:`spatialnnmf.tl.nnmf`.
     key
-        The ``key_added`` used in :func:`nnmf.tl.nnmf`.
+        The ``key_added`` used in :func:`spatialnnmf.tl.nnmf`.
     factors
         1-based factor numbers to plot (default: all).
     spatial_key

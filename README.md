@@ -63,15 +63,15 @@ top_name = topfeatures(signatures = res$signatures,feature_names = genes, ntop =
 ## Python package (scverse / AnnData)
 
 A Python port that works on AnnData objects lives in [`python/`](python/). It has the same
-algorithm, a sparse C++ core, and an [agent skill](python/skills/nnmf-spatial/SKILL.md) for using it:
+algorithm, a sparse C++ core, and an [agent skill](python/skills/spatialnnmf/SKILL.md) for using it:
 
 ```bash
 pip install "git+https://github.com/ragnhildlaursen/NNMF.git#subdirectory=python"
 ```
 
 ```python
-import nnmf
-nnmf.tl.nnmf(adata, n_factors=10)  # counts in adata.X, coordinates in adata.obsm["spatial"]
+import spatialnnmf
+spatialnnmf.tl.nnmf(adata, n_factors=10)  # counts in adata.X, coordinates in adata.obsm["spatial"]
 ```
 
 See [`python/README.md`](python/README.md) for details.
