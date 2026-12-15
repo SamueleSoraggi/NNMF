@@ -62,7 +62,7 @@ things differ:
 
 ## Agent skill
 
-[`skills/spatialnnmf/SKILL.md`](skills/spatialnnmf/SKILL.md) is an agent skill (Claude Code /
+[`skills/spatialnnmf/SKILL.md`](https://github.com/SamueleSoraggi/NNMF/blob/master/python/skills/spatialnnmf/SKILL.md) is an agent skill (Claude Code /
 Agent Skills format) that teaches an assistant how to run spatialNNMF on spatial AnnData / SpatialData
 objects and how to interpret the results.
 
