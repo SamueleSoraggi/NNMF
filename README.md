@@ -1,4 +1,4 @@
-# spatialNNMF
+# spatialNNMF <img src="man/figures/logo.png" align="right" height="139" alt="spatialNNMF logo" />
 Neighborhood Non-Negative Matrix Factorization
 
 ## Guide to use the package 

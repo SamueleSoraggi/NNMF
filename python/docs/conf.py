@@ -35,6 +35,7 @@ typehints_defaults = "braces"
 always_use_bars_union = True  # use `|` instead of `Union` in types even when building with Python ≤3.14
 
 html_static_path = ["_static"]
+html_logo = "_static/logo.svg"
 html_css_files = ["css/custom.css"]
 
 xref_overrides = {
