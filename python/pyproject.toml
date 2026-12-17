@@ -12,6 +12,7 @@ readme = "README.md"
 license = { file = "LICENSE" }
 maintainers = [
   { name = "Ragnhild Laursen", email = "ragnhild@clin.au.dk" },
+  { name = "Samuele Soraggi", email = "samuele@birc.au.dk" },
 ]
 authors = [
   { name = "Ragnhild Laursen" },
