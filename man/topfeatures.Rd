@@ -19,3 +19,8 @@ a matrix of top features for each signature. (number of signatures x ntop)
 \description{
 Find the top features for each signature
 }
+\examples{
+set.seed(1)
+signatures <- matrix(runif(3 * 20), nrow = 3)  # signatures x features
+topfeatures(signatures, feature_names = paste0("gene", 1:20), ntop = 5)
+}

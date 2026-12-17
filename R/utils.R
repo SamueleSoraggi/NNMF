@@ -7,6 +7,10 @@
 #' @return a matrix of top features for each signature. (number of signatures x ntop)
 #' @export
 #'
+#' @examples
+#' set.seed(1)
+#' signatures <- matrix(runif(3 * 20), nrow = 3)  # signatures x features
+#' topfeatures(signatures, feature_names = paste0("gene", 1:20), ntop = 5)
 topfeatures = function(signatures, feature_names, ntop = 10){
   if(ncol(signatures) != length(feature_names)){
     stop("The feature_names need to be the same length as the number of columns in signatures. \n")
@@ -33,7 +37,7 @@ topfeatures = function(signatures, feature_names, ntop = 10){
   
   weight_topgene = NULL
   for(topic in 1:ncol(dat)){
-    idx = order(dat_new[,topic], decreasing = T)
+    idx = order(dat_new[,topic], decreasing = TRUE)
     weighting = feature_names[idx[1:ntop]]
     
     weight_topgene = rbind(weight_topgene,c(topic,weighting))
@@ -52,15 +56,21 @@ topfeatures = function(signatures, feature_names, ntop = 10){
 #' @return An adjencency matrix of the nearest neighboring celltypes
 #' @export
 #'
+#' @examples
+#' set.seed(1)
+#' location <- matrix(runif(200 * 2), nrow = 200)
+#' celltype <- sample(c("A", "B", "C"), 200, replace = TRUE)
+#' nn_adj(location, celltype, nn = 5)
 nn_adj = function(location,celltype,nn = 5,sampleid = NULL){
-  sum_cell = table(celltype_total)
+  celltype = as.factor(celltype)
+  sum_cell = table(celltype)
   
   dist_index = function(X,index){
     X2 = rowSums(X^2)
     if(length(index) < 2){
       r = sum(X[index,]^2) - 2*X[index,]%*%t(X) + X2
     }else{
-      X2 = matrix(X2, nrow = length(index), ncol = length(X2), byrow = T)
+      X2 = matrix(X2, nrow = length(index), ncol = length(X2), byrow = TRUE)
       r = rowSums(X[index,]^2) - 2*X[index,]%*%t(X) + X2
     }
     
@@ -73,7 +83,7 @@ nn_adj = function(location,celltype,nn = 5,sampleid = NULL){
   
   dist_cells = function(cell){
     if(is.null(sampleid)){
-      r = dist_index(location, index = which(celltype == levels(celltype_total)[cell]))
+      r = dist_index(location, index = which(celltype == levels(celltype)[cell]))
       cells = apply(r,1,function(x) celltype[order(x)[2:(nn+1)]])
     }else{
       cells = c()
@@ -81,7 +91,7 @@ nn_adj = function(location,celltype,nn = 5,sampleid = NULL){
         location_sub = location[sampleid == unique(sampleid)[i],]
         celltype_sub = celltype[sampleid == unique(sampleid)[i]]
         
-        idx = celltype_sub == levels(celltype_total)[cell]
+        idx = celltype_sub == levels(celltype)[cell]
         if(sum(idx) > 0){
           r = dist_index(location_sub, index = which(idx))
           cells_sub = apply(r,1,function(x) celltype_sub[order(x)[2:(nn+1)]])
@@ -117,6 +127,12 @@ nn_adj = function(location,celltype,nn = 5,sampleid = NULL){
 #' @return A data.frame of the length scales and the corresponding test error.
 #' @export
 #'
+#' @examples
+#' set.seed(1)
+#' data <- matrix(rpois(200 * 30, 10), nrow = 200)
+#' location <- matrix(runif(200 * 2), nrow = 200)
+#' ls <- estimate_lengthscale(data, location, max_avg_nn = 10)
+#' ls[which.min(ls$test_error), "lengthscale"]
 estimate_lengthscale = function(data, location = NULL, max_avg_nn = 20, batch = 1, max_pct = NULL, dist = NULL, column_ls = FALSE){
   
   if(nrow(data) != nrow(location)){

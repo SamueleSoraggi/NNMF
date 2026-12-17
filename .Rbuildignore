@@ -8,3 +8,4 @@
 ^\.codecov\.yaml$
 ^biome\.jsonc$
 ^\.panache\.toml$
+^cran-comments\.md$

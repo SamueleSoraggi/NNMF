@@ -6,10 +6,7 @@
 #' @param index a vector of the indexes from which you want the distance to all other observations in the location matrix
 #'
 #' @return matrix of distances between the specified indexes and all other observations in the matrix of locations
-#' 
-#' @import Rcpp
-#' @import RcppArmadillo
-#' @import Matrix
+#' @noRd
 dist_index = function(X,index){
   
   target <- X[index, ]  # Extract the index rows
@@ -36,9 +33,14 @@ dist_index = function(X,index){
 #' @return symmetric matrix of distances.
 #' @export
 #'
+#' @examples
+#' set.seed(1)
+#' location <- matrix(runif(20), ncol = 2)
+#' d <- dist_fun(location)
+#' dim(d)
 dist_fun = function(X, Y = NULL){
   if(is.null(Y)){
-    r = as.matrix(dist(X, diag = T, upper = T)^2)
+    r = as.matrix(stats::dist(X, diag = TRUE, upper = TRUE)^2)
   }else{
     if(ncol(X) != ncol(Y)){
       stop("The number of columns in X and Y need to be the same.")
@@ -46,8 +48,8 @@ dist_fun = function(X, Y = NULL){
     
     X2 = rowSums(X^2)
     Y2 = rowSums(Y^2)
-    X2 = matrix(X2, nrow = length(X2), ncol = length(Y2), byrow = F)
-    Y2 = matrix(Y2, nrow = length(Y2), ncol = nrow(X2), byrow = F)
+    X2 = matrix(X2, nrow = length(X2), ncol = length(Y2), byrow = FALSE)
+    Y2 = matrix(Y2, nrow = length(Y2), ncol = nrow(X2), byrow = FALSE)
     
     r = X2 - 2*(X%*%t(Y)) + t(Y2)
   }
@@ -69,6 +71,11 @@ dist_fun = function(X, Y = NULL){
 #' @return A vector of the same length as the number of locations
 #' @export
 #'
+#' @examples
+#' set.seed(1)
+#' location <- matrix(runif(400), ncol = 2)
+#' batch <- groupondist(location, size = 50)
+#' table(batch)
 groupondist = function(location, size = NULL, no_groups = NULL){
     n = nrow(location)
     left = c(1:n)
@@ -126,6 +133,13 @@ groupondist = function(location, size = NULL, no_groups = NULL){
 #'  }
 #' @export
 #'
+#' @examples
+#' set.seed(1)
+#' data <- matrix(rpois(200 * 30, 10), nrow = 200)  # observations x features
+#' location <- matrix(runif(200 * 2), nrow = 200)  # observations x 2
+#' res <- nnmf(data, noSignatures = 2, location = location, maxiter = 50)
+#' dim(res$weights)
+#' dim(res$signatures)
 nnmf = function(data, noSignatures, location = NULL, lengthscale = NULL, batch = 1, maxiter = 1000, tolerance = 1e-10, initial = 3, smallIter = 50, error_freq = 10,kernel_cutoff = 0.1,normalize = TRUE, not_sc = FALSE){
 
   if(!is.matrix(data)){
@@ -141,13 +155,13 @@ nnmf = function(data, noSignatures, location = NULL, lengthscale = NULL, batch =
     
   if(normalize){
     data <- sweep(data, 1, rowSums(data), FUN = "/") * ncol(data)
-    cat('Normalized the data, so each row sums to ',ncol(data),'(the number of columns in the data). \n')
+    message('Normalized the data, so each row sums to ', ncol(data), ' (the number of columns in the data).')
   }
     
     mean_nn = 0
     
     if(is.null(location)){
-      cat("Running regular NMF, as no locations were specified. \n")
+      message("Running regular NMF, as no locations were specified.")
         out = nmfgen(data = data, noSignatures = noSignatures, maxiter = maxiter, tolerance = tolerance, initial = initial, smallIter = smallIter, error_freq = error_freq)
 
     }else{
@@ -159,7 +173,7 @@ nnmf = function(data, noSignatures, location = NULL, lengthscale = NULL, batch =
       unique_batches = unique(batch)
     
       if(length(unique_batches) == 1){
-        cat("All ",nrow(data)," observations are run in one batch. \n")
+        message("All ", nrow(data), " observations are run in one batch.")
         
         if(nrow(data) > 50000){
           stop("There is too many observation to run it in one batch. Use groupondist() to make batches with size 20000 or smaller. \n")
@@ -173,7 +187,7 @@ nnmf = function(data, noSignatures, location = NULL, lengthscale = NULL, batch =
 
             lengthscale = mean(apply(sqrt(dist),1,function(x) sort(x)[15]))
             
-            cat("The length scale is set to", lengthscale, ". Adjust for a smaller or larger neighborhood after assessing results or use the function estimate_lengthscale() for a more appropriate length scale. \n")
+            message("The length scale is set to ", lengthscale, ". Adjust for a smaller or larger neighborhood after assessing results or use the function estimate_lengthscale() for a more appropriate length scale.")
           }
           
           # calculating covariance
@@ -210,7 +224,7 @@ nnmf = function(data, noSignatures, location = NULL, lengthscale = NULL, batch =
           if(is.null(lengthscale)){
               lengthscale = mean(apply(sqrt(dist),1,function(x) sort(x)[15]))
               
-              cat("The lengthscale is set to", lengthscale, ". Specify accordingly for a smaller or larger neighborhood after assessing results. \n")
+              message("The lengthscale is set to ", lengthscale, ". Specify accordingly for a smaller or larger neighborhood after assessing results.")
           } 
             
           # calculating covariance
@@ -230,7 +244,6 @@ nnmf = function(data, noSignatures, location = NULL, lengthscale = NULL, batch =
         }
 
         if(initial == 1){
-          print('error not happened')
           out = nmfspatialbatch2(data = data, noSignatures = noSignatures, weight = weights, batch = batch_list, maxiter = maxiter, tolerance = tolerance, error_freq = error_freq)
         }else{
           out = nmfspatialbatch(data = data, noSignatures = noSignatures, weight = weights, batch = batch_list, maxiter = maxiter, tolerance = tolerance, initial = initial, smallIter = smallIter, error_freq = error_freq)

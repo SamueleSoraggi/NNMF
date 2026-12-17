@@ -1,6 +1,7 @@
 useDynLib(spatialNNMF, .registration=TRUE)
 importFrom(Rcpp, evalCpp)
 import(Matrix)
+importFrom(stats, dist)
 export(groupondist)
 export(nnmf)
 export(topfeatures)

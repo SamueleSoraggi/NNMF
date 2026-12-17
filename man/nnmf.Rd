@@ -62,3 +62,11 @@ A list of the matrices derived by the factorization and the corresponding genera
 \description{
 Finding factors that includes the information of the neighborhood through the spatial information.
 }
+\examples{
+set.seed(1)
+data <- matrix(rpois(200 * 30, 10), nrow = 200)  # observations x features
+location <- matrix(runif(200 * 2), nrow = 200)  # observations x 2
+res <- nnmf(data, noSignatures = 2, location = location, maxiter = 50)
+dim(res$weights)
+dim(res$signatures)
+}

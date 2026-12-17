@@ -1,15 +1,24 @@
 Package: spatialNNMF
 Type: Package
-Title: Neighborhood Non-negative matrix factorization
+Title: Neighborhood Non-Negative Matrix Factorization for Spatial Data
 Version: 1.0
-Date: 2024-02-20
-Author: Ragnhild Laursen
-Maintainer: Ragnhild Laursen <ragnhild@clin.au.dk>
-Description: The package can analyze spatial transciptome data to recover soft clusters together with corresponding gene programs. The package provides a fast function 'nnmf' to calculate the factors of non-negative matrix factorization for spatial data. It makes neighboring observations share similar weights for the different factors using gaussian smoothing in the multiplicative updates of NMF.
+Authors@R: c(
+    person("Ragnhild", "Laursen", email = "ragnhild@clin.au.dk", role = c("aut", "cre", "cph")),
+    person("Samuele", "Soraggi", email = "samuele@birc.au.dk", role = "ctb")
+  )
+Description: Recovers soft spatial clusters together with their gene programs
+    from spatial transcriptomics data, using neighborhood non-negative matrix
+    factorization (Laursen et al. (2026) <doi:10.1186/s13059-025-03846-6>).
+    Gaussian smoothing over spatial neighbors in the multiplicative updates of
+    non-negative matrix factorization makes neighboring observations share
+    similar weights for the factors. The factorization is implemented in 'C++'
+    with 'RcppArmadillo'. The package was called 'NNMF' up to version 1.0.
 License: MIT + file LICENSE
-Imports: Rcpp (>= 1.0.11), Matrix
+URL: https://github.com/ragnhildlaursen/NNMF
+BugReports: https://github.com/ragnhildlaursen/NNMF/issues
+Imports: Rcpp (>= 1.0.11), Matrix, stats
 LinkingTo: Rcpp, RcppArmadillo
 RoxygenNote: 7.3.2
 Encoding: UTF-8
-Suggests: knitr,rmarkdown
+Suggests: knitr, rmarkdown
 VignetteBuilder: knitr

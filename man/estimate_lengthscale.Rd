@@ -35,3 +35,10 @@ A data.frame of the length scales and the corresponding test error.
 \description{
 Determine the length scale of your data - testing 10 values from 0 until a determined maximum value
 }
+\examples{
+set.seed(1)
+data <- matrix(rpois(200 * 30, 10), nrow = 200)
+location <- matrix(runif(200 * 2), nrow = 200)
+ls <- estimate_lengthscale(data, location, max_avg_nn = 10)
+ls[which.min(ls$test_error), "lengthscale"]
+}

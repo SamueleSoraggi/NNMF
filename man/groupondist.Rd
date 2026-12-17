@@ -19,3 +19,9 @@ A vector of the same length as the number of locations
 \description{
 Creates batches of observations that are close in distance
 }
+\examples{
+set.seed(1)
+location <- matrix(runif(400), ncol = 2)
+batch <- groupondist(location, size = 50)
+table(batch)
+}

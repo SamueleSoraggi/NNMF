@@ -21,3 +21,9 @@ An adjencency matrix of the nearest neighboring celltypes
 \description{
 Determine the average nearest neighbors of certain celltypes
 }
+\examples{
+set.seed(1)
+location <- matrix(runif(200 * 2), nrow = 200)
+celltype <- sample(c("A", "B", "C"), 200, replace = TRUE)
+nn_adj(location, celltype, nn = 5)
+}

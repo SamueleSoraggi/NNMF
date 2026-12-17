@@ -17,3 +17,9 @@ symmetric matrix of distances.
 \description{
 The distance between two matrices of location
 }
+\examples{
+set.seed(1)
+location <- matrix(runif(20), ncol = 2)
+d <- dist_fun(location)
+dim(d)
+}
