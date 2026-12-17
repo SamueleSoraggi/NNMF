@@ -3,8 +3,8 @@ Type: Package
 Title: Neighborhood Non-Negative Matrix Factorization for Spatial Data
 Version: 1.0
 Authors@R: c(
-    person("Ragnhild", "Laursen", email = "ragnhild@clin.au.dk", role = c("aut", "cre", "cph")),
-    person("Samuele", "Soraggi", email = "samuele@birc.au.dk", role = "ctb")
+    person("Ragnhild", "Laursen", email = "ragnhild@clin.au.dk", role = c("aut", "cph")),
+    person("Samuele", "Soraggi", email = "samuele@birc.au.dk", role = c("ctb", "cre"))
   )
 Description: Recovers soft spatial clusters together with their gene programs
     from spatial transcriptomics data, using neighborhood non-negative matrix

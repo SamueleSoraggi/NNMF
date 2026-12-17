@@ -29,11 +29,11 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Ragnhild Laursen \email{ragnhild@clin.au.dk} [copyright holder]
+\strong{Maintainer}: Samuele Soraggi \email{samuele@birc.au.dk} [contributor]
 
-Other contributors:
+Authors:
 \itemize{
-  \item Samuele Soraggi \email{samuele@birc.au.dk} [contributor]
+  \item Ragnhild Laursen \email{ragnhild@clin.au.dk} [copyright holder]
 }
 
 }
